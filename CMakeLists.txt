@@ -52,12 +52,13 @@ if(NOT GLIST_MOLTENVK_INCLUDE_DIR)
     # find_path does nothing while the cache entry holds a value, and the empty
     # default above is one, so the entry has to go before the search can run. The
     # iOS toolchain restricts the find commands to the SDK, which is why these look
-    # outside the find root as well.
+    # outside the find root as well. They leave out the system's folders, where
+    # Homebrew keeps the MoltenVK of the Mac itself.
     unset(GLIST_MOLTENVK_INCLUDE_DIR CACHE)
     find_path(GLIST_MOLTENVK_INCLUDE_DIR vulkan/vulkan.h
         HINTS ENV VULKAN_SDK ENV MOLTENVK_HOME ${GLIST_MOLTENVK_BUNDLED}
         PATH_SUFFIXES include MoltenVK/include
-        NO_CMAKE_FIND_ROOT_PATH)
+        NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_SYSTEM_PATH NO_CMAKE_FIND_ROOT_PATH)
 endif()
 if(NOT GLIST_MOLTENVK_LIBRARY)
     unset(GLIST_MOLTENVK_LIBRARY CACHE)
@@ -68,7 +69,7 @@ if(NOT GLIST_MOLTENVK_LIBRARY)
             lib lib/MoltenVK
             "MoltenVK/MoltenVK.xcframework/${GLIST_MOLTENVK_SLICE}"
             "MoltenVK.xcframework/${GLIST_MOLTENVK_SLICE}"
-        NO_CMAKE_FIND_ROOT_PATH)
+        NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_SYSTEM_PATH NO_CMAKE_FIND_ROOT_PATH)
 endif()
 if(GLIST_MOLTENVK_LIBRARY AND GLIST_MOLTENVK_INCLUDE_DIR)
     if(NOT TARGET MoltenVK)
